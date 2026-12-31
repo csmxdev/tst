@@ -1,1 +1,9 @@
-{ "appId": "bd.bro.mohasin.caption", "appName": "CSM Caption", "webDir": "www" }
+{
+  "appId": "com.csm.drive",
+  "appName": "CSM Drive",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": { "allowMixedContent": false }
+}
