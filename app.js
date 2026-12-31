@@ -1,103 +1,76 @@
-const DB_NAME="csm-db",STORE="imgs";
-const memory=new Map();
+import { registerPlugin } from '@capacitor/core';
 
-function openDB(){
- return new Promise(res=>{
-  const r=indexedDB.open(DB_NAME,1);
-  r.onupgradeneeded=()=>r.result.createObjectStore(STORE);
-  r.onsuccess=()=>res(r.result);
- });
+const GitHubBrowser = registerPlugin('GitHubBrowser');
+const status = document.querySelector('#status');
+const desktopButton = document.querySelector('#desktop');
+const zoomInput = document.querySelector('#zoom');
+const zoomValue = document.querySelector('#zoom-value');
+
+async function run(action) {
+  try {
+    await action();
+    status.hidden = true;
+  } catch (error) {
+    status.hidden = false;
+    status.textContent = error instanceof Error ? error.message : 'GitHub could not be opened.';
+  }
 }
 
-async function saveDB(k,b){
- const db=await openDB();
- db.transaction(STORE,"readwrite").objectStore(STORE).put(b,k);
-}
+document.querySelector('#back').addEventListener('click', () => run(() => GitHubBrowser.back()));
+document.querySelector('#forward').addEventListener('click', () => run(() => GitHubBrowser.forward()));
+document.querySelector('#reload').addEventListener('click', () => run(() => GitHubBrowser.reload()));
+document.querySelector('#passkey').addEventListener('click', () => run(() => GitHubBrowser.openPasskeySignIn()));
 
-async function getDB(k){
- const db=await openDB();
- return new Promise(res=>{
-  const r=db.transaction(STORE).objectStore(STORE).get(k);
-  r.onsuccess=()=>res(r.result);
-  r.onerror=()=>res(null);
- });
-}
-
-async function loadImg(key,file){
- if(memory.has(key))return memory.get(key);
-
- const db=await getDB(key);
- if(db){
-  const u=URL.createObjectURL(db);
-  memory.set(key,u);return u;
- }
-
- await saveDB(key,file);
- const u=URL.createObjectURL(file);
- memory.set(key,u);return u;
-}
-
-const up=document.getElementById("upload");
-const gal=document.getElementById("gallery");
-const lb=document.getElementById("lightbox");
-const img=document.getElementById("lightbox-img");
-
-up.onchange=async e=>{
- for(let f of e.target.files){
-  const id=f.name+Date.now();
-  const url=await loadImg(id,f);
-
-  const d=document.createElement("div");
-  d.className="card";
-
-  const im=document.createElement("img");
-  im.src=url;
-
-  im.onclick=()=>openLB(url);
-
-  d.appendChild(im);
-  gal.appendChild(d);
- }
-};
-
-function openLB(url){
- lb.classList.remove("hidden");
- img.style.opacity="0";
- img.src=url;
-
- requestAnimationFrame(()=>{
-  img.classList.add("show");
- });
-
- scale=1;
- img.style.transform="scale(1)";
-}
-
-lb.onclick=()=>{
- lb.classList.add("hidden");
- img.classList.remove("show");
-};
-
-let scale=1;
-
-img.addEventListener("wheel",e=>{
- e.preventDefault();
- scale+=e.deltaY*-0.001;
- scale=Math.min(Math.max(.5,scale),3);
- img.style.transform=`scale(${scale})`;
+desktopButton.addEventListener('click', async () => {
+  const enabled = desktopButton.getAttribute('aria-pressed') !== 'true';
+  await run(() => GitHubBrowser.setDesktop({ enabled }));
+  desktopButton.setAttribute('aria-pressed', String(enabled));
 });
 
-let startDist=0;
-
-img.addEventListener("touchmove",e=>{
- if(e.touches.length===2){
-  const dx=e.touches[0].clientX-e.touches[1].clientX;
-  const dy=e.touches[0].clientY-e.touches[1].clientY;
-  const dist=Math.sqrt(dx*dx+dy*dy);
-
-  if(!startDist)startDist=dist;
-
-  scale=dist/startDist;
-  img.style.transform=`scale(${scale})`;
- }
+zoomInput.addEventListener('input', () => {
+  const percent = Number(zoomInput.value);
+  zoomValue.value = `${percent}%`;
+  run(() => GitHubBrowser.setZoom({ percent }));
 });
+
+async function start() {
+  const splash = document.querySelector('#launch-splash');
+  const splashStartedAt = performance.now();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const splashDuration = reducedMotion ? 180 : 1650;
+  let settings;
+  let startupError;
+
+  try {
+    settings = await GitHubBrowser.getSettings();
+    desktopButton.setAttribute('aria-pressed', String(settings.desktop));
+    zoomInput.value = String(settings.zoom);
+    zoomValue.value = `${settings.zoom}%`;
+  } catch (error) {
+    startupError = error;
+  }
+
+  const remaining = splashDuration - (performance.now() - splashStartedAt);
+  if (remaining > 0) {
+    await new Promise((resolve) => setTimeout(resolve, remaining));
+  }
+  splash.classList.add('is-leaving');
+  await new Promise((resolve) => setTimeout(resolve, 450));
+  splash.hidden = true;
+
+  if (startupError) {
+    status.hidden = false;
+    status.textContent = startupError instanceof Error ? startupError.message : 'GitHub could not be opened.';
+    return;
+  }
+
+  try {
+    await GitHubBrowser.open({ url: 'https://github.com' });
+    status.hidden = true;
+  } catch (error) {
+    status.hidden = false;
+    status.textContent = error instanceof Error ? error.message : 'GitHub could not be opened.';
+  }
+}
+
+start();
