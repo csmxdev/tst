@@ -1,0 +1,21 @@
+{
+  "name": "github-ak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Capacitor Android wrapper for GitHub with isolated app variants.",
+  "scripts": {
+    "build": "vite build --config vite.config.js",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "vite": "^7.1.12"
+  },
+  "overrides": {
+    "tar": "^8.2.3"
+  }
+}
