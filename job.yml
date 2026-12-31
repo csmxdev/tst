@@ -1,0 +1,30 @@
+name: caption-job
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { required: true, type: string }
+      job: { required: true, type: string }
+      rid: { required: false, type: string }
+      lang: { required: false, type: string }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core && pip install requests fonttools
+      - name: Bangla fonts
+        run: |
+          mkdir fonts && cd fonts
+          cp /usr/share/fonts/truetype/noto/NotoSansBengali-Bold.ttf .
+      - run: python scripts/job.py
+        env:
+          MODE: ${{ inputs.mode }}
+          JOB: ${{ inputs.job }}
+          RID: ${{ inputs.rid }}
+          LANG_CODE: ${{ inputs.lang }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDINARY_CLOUD: ${{ secrets.CLOUDINARY_CLOUD }}
+          CLOUDINARY_KEY: ${{ secrets.CLOUDINARY_KEY }}
+          CLOUDINARY_SECRET: ${{ secrets.CLOUDINARY_SECRET }}

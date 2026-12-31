@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>CSM Caption</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="launchSplash" class="launch-splash" role="status" aria-label="CSM Caption loading">
+  <div class="splash-content">
+    <div class="splash-mark"><i class="splash-orbit"></i><img src="icon.png" alt=""></div>
+    <p class="splash-kicker">AI VIDEO STUDIO</p>
+    <h1>CSM <span>Caption</span></h1>
+    <p class="splash-tagline">আপনার গল্প, আপনার style</p>
+    <div class="splash-loader" aria-hidden="true"><i></i></div>
+  </div>
+  <small class="splash-footer">CAPTION <i>·</i> CREATE <i>·</i> SHARE</small>
+</div>
+
+<div id="lock" class="screen">
+  <img class="logo" src="icon.png" alt="">
+  <p class="eyebrow">VIDEO EDITOR · AI CAPTIONS</p>
+  <h1>CSM Caption</h1>
+  <p class="dim">আপনার গল্প, আপনার style—video edit করুন সহজে।</p>
+  <button id="unlock" class="primary"><span>Google দিয়ে চালিয়ে যান</span><span aria-hidden="true">→</span></button>
+  <p id="lockMsg" class="err"></p>
+  <p class="dim privacy-note">আপনার video ফোনেই থাকে; শুধু caption-এর audio অংশ server-এ যায়।</p>
+  <p class="credit">Developed by CSM Mohasin Alam</p>
+</div>
+
+<div id="home" class="screen" hidden>
+  <header class="home-header"><div class="brand"><img src="icon.png" alt=""><div><small>WELCOME BACK</small><b>CSM Caption</b></div></div><div class="header-actions"><button id="adminNotifications" class="icon notification-button" aria-label="Notifications" hidden>♧<i id="notificationDot" hidden></i></button><button class="icon" id="openSettings" aria-label="সেটিংস"></button></div></header>
+  <section class="home-greeting"><p class="eyebrow">YOUR CREATIVE STUDIO</p><h1>আজ কী বানাবেন?</h1><p class="dim">একটা ভিডিও বাছুন, আপনার মতো করে edit করুন।</p></section>
+  <button id="newProject" class="hero"><span class="plus">+</span><span class="hero-copy"><b>নতুন project</b><small>ভিডিও বাছুন · caption তৈরি করুন</small></span><span class="hero-arrow" aria-hidden="true">→</span></button>
+  <div class="home-stats"><span>সর্বোচ্চ ৫ মিনিট</span><span>১০০ MB পর্যন্ত</span><span>Auto-save draft</span></div>
+  <div id="creditSummary" class="credit-summary"><span>AI caption credits</span><b id="homeCredits">লোড হচ্ছে…</b></div>
+  <section class="home-section"><div class="section-heading"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>আপনার projects</h2></div></div></section>
+  <section class="home-section cloud-section"><div class="section-heading"><div><p class="eyebrow">SYNCED PROJECTS</p><h2>Cloud backup</h2></div></div></section>
+  <p class="credit">Developed by CSM Mohasin Alam</p>
+</div>
+
+<div id="settings" class="screen" hidden>
+  <header><button class="icon" data-back></button><div class="header-title"><small>APP PREFERENCES</small><b>সেটিংস</b></div></header>
+  <section class="settings-section card"><div class="settings-heading"><span class="settings-icon">◉</span><div><b>Account</b><small>আপনার sign-in তথ্য</small></div></div><p id="account" class="account-email dim"></p><button id="logout" class="ghost">Sign out</button></section>
+  <section class="settings-section card"><div class="settings-heading"><span class="settings-icon">✦</span><div><b>Appearance</b><small>পছন্দের look বেছে customize করুন</small></div></div>
+    <div class="theme-presets">
+      <button class="theme-preset active" data-theme="navy"><i></i><b>Midnight</b><small>Deep navy</small></button>
+      <button class="theme-preset" data-theme="ocean"><i></i><b>Ocean</b><small>Cool blue</small></button>
+      <button class="theme-preset" data-theme="violet"><i></i><b>Violet</b><small>Soft purple</small></button>
+    </div>
+    <details class="advanced-settings"><summary>Advanced customize</summary>
+      <div class="row"><span>Button size</span><input type="range" data-ui="s" min="0.8" max="1.3" step="0.05"></div>
+      <div class="row"><span>Icon size</span><input type="range" data-ui="ic" min="0.8" max="1.4" step="0.05"></div>
+      <div class="row"><span>Card softness</span><input type="range" data-ui="glass" min="0.03" max="0.3" step="0.01"></div>
+      <div class="row"><span>Blur</span><input type="range" data-ui="blur" min="0" max="30" step="1"></div>
+      <div class="row"><span>Corner roundness</span><input type="range" data-ui="round" min="0.3" max="1.6" step="0.1"></div>
+      <button id="uiReset" class="ghost">Reset appearance</button>
+    </details>
+  </section>
+  <section class="settings-section card" id="fontLibrarySettings"><div class="settings-heading"><span class="settings-icon">Aa</span><div><b>My fonts</b><small>Upload করা font আপনার library-তে থাকবে</small></div></div><div id="settingsFonts" class="font-library-list"></div></section>
+  <div class="card contacts">
+    <div class="settings-heading"><span class="settings-icon">i</span><div><b>Help & About</b><small>যোগাযোগ ও সহায়তা</small></div></div>
+    <p>CSM Mohasin Alam</p>
+    <a href="https://csm.mohasin.bro.bd" target="_blank"><span>Website</span>csm.mohasin.bro.bd</a>
+    <a href="mailto:admin@mohasin.bro.bd"><span>Admin email</span>admin@mohasin.bro.bd</a>
+    <a href="mailto:csm.mohasin@gmail.com"><span>Email</span>csm.mohasin@gmail.com</a>
+    <a href="https://facebook.com/csm.mohasin" target="_blank"><span>Facebook</span>csm.mohasin</a>
+    <a href="https://wa.me/8801625891245" target="_blank"><span>WhatsApp</span>01625891245</a>
+    <a href="tel:+8801625891245"><span>Phone</span>01625891245</a>
+  </div>
+</div>
+
+<div id="picker" class="screen" hidden>
+  <header><button class="icon" data-back></button><div class="header-title"><small>CHOOSE MEDIA</small><b id="pickTitle">ভিডিও বাছুন</b></div></header>
+  <div id="pickerTools"><input id="mediaSearch" type="search" placeholder="ভিডিও খুঁজুন…" aria-label="Search media"><select id="mediaSort" aria-label="Sort media"><option value="recent">সাম্প্রতিক</option><option value="oldest">পুরোনো</option><option value="largest">বড় file</option><option value="smallest">ছোট file</option></select></div>
+  <div id="grid"></div>
+  <p id="pickMsg" class="dim center"></p>
+  <button id="more" class="ghost" hidden>আরও দেখুন</button>
+</div>
+
+<div id="editor" class="screen" hidden>
+  <header>
+    <button class="icon" data-back></button>
+    <div class="header-title project-title"><small>EDITING PROJECT</small><b id="editorProjectName">New project</b></div>
+    <button id="undo" class="mini" aria-label="Undo">↶</button><button id="redo" class="mini" aria-label="Redo">↷</button>
+    <button id="export" class="primary small"><span>Export</span><span aria-hidden="true">↑</span></button>
+  </header>
+  <div id="viewport">
+    <div id="stage">
+      <video id="vid" playsinline preload="auto" disablepictureinpicture></video>
+      <canvas id="gl" hidden></canvas>
+      <canvas id="capcv"></canvas>
+    </div>
+  </div>
+  <div id="transport">
+    <span id="time">0:00 / 0:00</span>
+    <div class="transport-actions"><button id="play" class="round" aria-label="Play"></button><button id="splitItem" class="icon" aria-label="Playhead-এ selected clip, text বা caption split করুন" title="Split selected clip, text or caption">✂</button><button id="mute" class="icon" aria-label="Mute"></button><button id="watermarkRemove" class="icon" aria-label="ওয়াটারমার্ক সরান">◇</button></div>
+    <span id="ratioLabel" class="dim">Original</span>
+  </div>
+  <div id="timeline">
+    <div id="timelineToolbar"><span id="videoClipCount">1 clip</span><button id="addVideoClip" type="button" aria-label="Add video clip" title="ভিডিও clip যোগ করুন">＋</button><button id="deleteVideoClip" type="button" aria-label="Delete selected video clip" title="নির্বাচিত clip ripple delete">−</button><label for="timelineZoom">Zoom<input id="timelineZoom" type="range" min="30" max="140" step="5" value="60" aria-label="Timeline zoom"></label></div>
+    <div id="scroll"><div id="track"><div class="timeline-ruler"><span>VIDEO</span><div id="film"></div></div><div class="timeline-ruler"><span>CAPTIONS</span><div id="caps"></div></div><div id="layers"></div></div></div>
+    <div id="playhead"></div>
+  </div>
+  <div id="panel" hidden><div class="grab"><b id="panelTitle"></b><button class="icon" id="closePanel"></button></div><div id="panelBody"></div></div>
+  <nav id="tools"></nav>
+</div>
+
+<div id="progress" hidden>
+  <div class="ringbox" id="ringbox">
+    <img id="ringThumb" alt="">
+    <svg id="ring"><rect class="bg"/><rect class="fg" pathLength="100"/></svg>
+  </div>
+  <b id="pct"></b>
+  <p id="stage_text"></p>
+  <pre id="captionRunLog" aria-live="polite"></pre>
+  <button id="cancel" class="ghost small">বাতিল</button>
+</div>
+
+<div id="captionSetup" class="modal-layer" hidden role="dialog" aria-modal="true" aria-labelledby="captionStepTitle">
+  <div class="wizard-card">
+    <div class="wizard-top"><span id="captionStepCount"></span><button id="captionClose" class="icon" aria-label="বন্ধ করুন">×</button></div>
+    <div class="wizard-progress"><i id="captionStepProgress"></i></div>
+    <p class="eyebrow">AI CAPTION SETUP</p>
+    <h2 id="captionStepTitle"></h2>
+    <p id="captionStepHint" class="dim"></p>
+    <div id="captionChoices" class="wizard-choices"></div>
+    <p id="captionSetupError" class="err"></p>
+    <div class="wizard-actions">
+      <button id="captionBack" class="ghost small">পেছনে</button>
+      <button id="captionNext" class="primary small">পরের ধাপ</button>
+    </div>
+  </div>
+</div>
+
+<div id="templateSetup" class="modal-layer template-modal" hidden role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+  <div class="wizard-card template-card">
+    <div class="wizard-top"><button id="templateBack" class="ghost small" hidden>← Category</button><span class="eyebrow">VIDEO TEMPLATE</span><button id="templateClose" class="icon" aria-label="বন্ধ করুন">×</button></div>
+    <p class="eyebrow">ONE TAP EDIT</p>
+    <h2 id="templateTitle">কোন style-এ বানাবেন?</h2>
+    <p id="templateHint" class="dim">Category বেছে নিন—caption ও video settings একসঙ্গে apply হবে।</p>
+    <div id="templateCategories" class="template-categories"></div>
+    <div id="templateGallery" class="template-gallery" hidden></div>
+    <p id="templateMessage" class="dim"></p>
+  </div>
+</div>
+
+<div id="saveTemplateDialog" class="modal-layer" hidden role="dialog" aria-modal="true" aria-labelledby="saveTemplateTitle">
+  <form id="saveTemplateForm" class="wizard-card">
+    <div class="wizard-top"><span class="eyebrow">CUSTOM TEMPLATE</span><button id="saveTemplateClose" class="icon" type="button" aria-label="বন্ধ করুন">×</button></div>
+    <h2 id="saveTemplateTitle">এই style save করুন</h2>
+    <label class="dim" for="customTemplateName">Template-এর নাম</label>
+    <input id="customTemplateName" type="text" maxlength="32" required placeholder="যেমন: My Reel Style">
+    <label class="dim" for="customTemplateCategory">Category</label>
+    <select id="customTemplateCategory">
+      <option value="music">Music Reel</option><option value="long-music">Long Music Video</option>
+      <option value="short">Short / Reel</option><option value="status">Status</option>
+    </select>
+    <label class="row"><input id="customTemplatePublish" type="checkbox"><span class="wide">Publish করলেই Community gallery-তে দেখাবে</span></label>
+    <p id="saveTemplateError" class="err"></p>
+    <button class="primary" type="submit">Cloud-এ save করুন</button>
+  </form>
+</div>
+
+<div id="exportSetup" class="modal-layer" hidden role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="wizard-card export-card">
+    <div class="wizard-top"><span class="eyebrow">FINAL SETTINGS</span><button id="exportClose" class="icon" aria-label="বন্ধ করুন">×</button></div>
+    <h2 id="exportTitle">Export video</h2>
+    <p class="dim">আপনার video-এর quality ও frame rate বেছে নিন।</p>
+    <div id="exportResolution" class="export-option"><span>Resolution</span></div>
+    <div id="exportFps" class="export-option"><span>Frame rate</span></div>
+    <p class="export-hint">High quality-তে export করতে সময় ও storage বেশি লাগতে পারে।</p>
+    <button id="exportStart" class="primary">Export video <span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<div id="done" class="screen" hidden>
+  <header><button class="icon" data-back></button><b>তৈরি হয়েছে 🎉</b></header>
+  <img id="doneThumb" alt="">
+  <button id="save" class="primary">Gallery-তে সেভ করুন</button>
+</div>
+
+<div id="toast" hidden></div>
+<input id="fontInput" type="file" accept=".ttf,.otf,font/ttf,font/otf" hidden>
+<script src="config.js"></script>
+<input id="musicInput" type="file" accept="audio/*" hidden>
+<audio id="music" loop></audio>
+<script src="captions.js"></script>
+<script src="design.js"></script>
+<script src="fx.js"></script>
+<script src="templates.js"></script>
+<script src="media.js"></script>
+<script src="watermark.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="draft.js"></script>
+<script src="guide.js"></script>
+<script src="splash.js"></script>
+</body>
+</html>
